@@ -64,6 +64,7 @@ export const insertUserSchema = createInsertSchema(users).omit({
 
 export const insertFoodListingSchema = createInsertSchema(foodListings).omit({
   id: true,
+  donorId: true,
   createdAt: true,
   status: true,
 }).extend({

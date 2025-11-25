@@ -60,7 +60,7 @@ export default function Dashboard() {
                 )}
               </div>
 
-              <div className="grid gap-4 md:grid-cols-3">
+              <div className="grid gap-4 md:grid-cols-2">
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">
@@ -83,25 +83,19 @@ export default function Dashboard() {
 
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Impact</CardTitle>
+                    <CardTitle className="text-sm font-medium">Status</CardTitle>
                     <Heart className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold" data-testid="text-stat-2">0</div>
+                    <div className="text-2xl font-bold" data-testid="text-stat-2">
+                      {loadingListings || loadingRequests || loadingDeliveries ? "..." : 
+                       userRole === "donor" ? (listings?.filter((l: any) => l.status === "available").length || 0) : 
+                       userRole === "recipient" ? (requests?.filter((r: any) => r.status === "pending").length || 0) : 
+                       (deliveries?.filter((d: any) => d.status === "pending").length || 0)}
+                    </div>
                     <p className="text-xs text-muted-foreground mt-1">
-                      {userRole === "donor" ? "People helped" : userRole === "recipient" ? "Meals received" : "Deliveries completed"}
+                      {userRole === "donor" ? "Available listings" : userRole === "recipient" ? "Pending requests" : "Pending deliveries"}
                     </p>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Community</CardTitle>
-                    <Users className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold" data-testid="text-stat-3">1,234</div>
-                    <p className="text-xs text-muted-foreground mt-1">Active members</p>
                   </CardContent>
                 </Card>
               </div>

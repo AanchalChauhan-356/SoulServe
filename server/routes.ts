@@ -345,8 +345,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/deliveries", requireAuth, async (req, res) => {
     try {
+      const user: any = req.user;
       const data = insertDeliverySchema.parse(req.body);
-      const delivery = await storage.createDelivery(data);
+      
+      // If the logged-in user is a volunteer and no volunteerId is provided, use their ID
+      const delivery = await storage.createDelivery({
+        ...data,
+        volunteerId: user.role === "volunteer" ? user.id : data.volunteerId,
+      });
+      
       res.status(201).json(delivery);
     } catch (error: any) {
       res.status(400).json({ error: error.message });
@@ -355,13 +362,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.patch("/api/deliveries/:id", requireAuth, async (req, res) => {
     try {
+      const user: any = req.user;
       const delivery = await storage.getDeliveryById(req.params.id);
       
       if (!delivery) {
         return res.status(404).json({ error: "Delivery not found" });
       }
       
-      const updatedDelivery = await storage.updateDelivery(req.params.id, req.body);
+      // If the request includes 'claim: true' and user is a volunteer, set their ID
+      let updateData = { ...req.body };
+      if (req.body.claim && user.role === "volunteer") {
+        updateData.volunteerId = user.id;
+        delete updateData.claim;
+      }
+      
+      const updatedDelivery = await storage.updateDelivery(req.params.id, updateData);
       res.json(updatedDelivery);
     } catch (error: any) {
       res.status(400).json({ error: error.message });

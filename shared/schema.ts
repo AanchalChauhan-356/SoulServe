@@ -73,6 +73,7 @@ export const insertFoodListingSchema = createInsertSchema(foodListings).omit({
 
 export const insertRequestSchema = createInsertSchema(requests).omit({
   id: true,
+  recipientId: true,
   createdAt: true,
   updatedAt: true,
   status: true,

@@ -66,6 +66,8 @@ export const insertFoodListingSchema = createInsertSchema(foodListings).omit({
   id: true,
   createdAt: true,
   status: true,
+}).extend({
+  expiryDate: z.coerce.date(),
 });
 
 export const insertRequestSchema = createInsertSchema(requests).omit({

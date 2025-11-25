@@ -43,7 +43,7 @@ export default function CreateListing() {
       return await apiRequest("POST", "/api/listings", {
         ...data,
         quantity: parseInt(data.quantity),
-        expiryDate: new Date(data.expiryDate),
+        expiryDate: data.expiryDate,
       });
     },
     onSuccess: () => {

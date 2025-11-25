@@ -1,6 +1,5 @@
-import { drizzle } from "drizzle-orm/neon-serverless";
-import { Pool, neonConfig } from "@neondatabase/serverless";
-import ws from "ws";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
 import { eq, and, desc } from "drizzle-orm";
 import {
   users,
@@ -17,10 +16,12 @@ import {
   type InsertDelivery,
 } from "@shared/schema";
 
-neonConfig.webSocketConstructor = ws;
+if (!process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL environment variable is required");
+}
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-const db = drizzle(pool);
+const queryClient = postgres(process.env.DATABASE_URL);
+const db = drizzle(queryClient);
 
 export interface IStorage {
   // User methods
